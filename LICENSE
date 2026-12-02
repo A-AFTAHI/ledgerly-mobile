@@ -1,0 +1,13 @@
+Copyright (c) 2026
+
+This software is intentionally insecure and is provided solely for security
+research, education, and tool benchmarking in isolated local environments. The
+software is provided "as is", without warranty of any kind, express or implied,
+including but not limited to the warranties of merchantability, fitness for a
+particular purpose, and noninfringement. In no event shall the authors be liable
+for any claim, damages, or other liability arising from, out of, or in connection
+with the software or its use.
+
+You may use, copy, and modify this software for the purposes above. You may not
+deploy it in production, expose it to untrusted networks, or use it to process
+real personal or financial data.
