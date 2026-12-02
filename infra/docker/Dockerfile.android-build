@@ -1,0 +1,26 @@
+# Containerized Android build toolchain — keeps the SDK off the host.
+# Build:  docker build -t ledgerly-android-build -f infra/docker/Dockerfile.android-build .
+# Use:    docker run --rm -v "<project>/app:/work" -w /work ledgerly-android-build gradle assembleDebug
+FROM gradle:8.7-jdk17
+
+ENV ANDROID_SDK_ROOT=/opt/android-sdk
+ENV ANDROID_HOME=/opt/android-sdk
+
+USER root
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends unzip wget \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools \
+ && cd /tmp \
+ && wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline.zip \
+ && unzip -q cmdline.zip \
+ && mv cmdline-tools ${ANDROID_SDK_ROOT}/cmdline-tools/latest \
+ && rm cmdline.zip
+
+ENV PATH=${PATH}:${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin:${ANDROID_SDK_ROOT}/platform-tools
+
+RUN yes | sdkmanager --licenses > /dev/null 2>&1 || true
+RUN sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+
+WORKDIR /work

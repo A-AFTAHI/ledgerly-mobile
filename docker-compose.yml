@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: ./backend
+    container_name: ledgerly-mobile-backend
+    ports:
+      # Android emulator reaches this via http://10.0.2.2:4100
+      - "127.0.0.1:4100:4100"
+    environment:
+      PORT: "4100"
+      JWT_SECRET: ledgerly-mobile-dev-secret-not-for-production
+      APP_URL: "ledgerly://"
+    restart: unless-stopped
