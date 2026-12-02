@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
 
     <application
         android:name=".LedgerlyApp"
@@ -20,10 +21,24 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ui.LockActivity" android:exported="false" />
         <activity android:name=".ui.MainActivity" android:exported="false" />
-        <activity android:name=".ui.InvoiceDetailActivity" android:exported="false" />
         <activity android:name=".ui.SettingsActivity" android:exported="false" />
         <activity android:name=".ui.HelpActivity" android:exported="false" />
+        <activity android:name=".ui.ExpensesActivity" android:exported="false" />
+        <activity android:name=".ui.NotificationsActivity" android:exported="false" />
+        <activity android:name=".ui.PinActivity" android:exported="false" />
+
+        <activity
+            android:name=".ui.InvoiceDetailActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="ledgerly" android:host="invoice" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".ui.ResetPasswordActivity"

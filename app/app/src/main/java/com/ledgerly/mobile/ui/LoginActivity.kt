@@ -17,7 +17,12 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (ServiceLocator.session.isLoggedIn) {
-            goMain()
+            if (ServiceLocator.session.lockEnabled) {
+                startActivity(Intent(this, LockActivity::class.java))
+                finish()
+            } else {
+                goMain()
+            }
             return
         }
         binding = ActivityLoginBinding.inflate(layoutInflater)

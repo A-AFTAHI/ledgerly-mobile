@@ -9,4 +9,12 @@
     <string name="logout">Log out</string>
     <string name="new_password">New password</string>
     <string name="submit">Submit</string>
+    <string name="expenses">Expenses</string>
+    <string name="notifications">Notifications</string>
+    <string name="biometric_unlock">Biometric unlock</string>
+    <string name="set_pin">Set PIN</string>
+    <string name="enter_pin">Enter PIN</string>
+    <string name="confirm_pin">Confirm PIN</string>
+    <string name="unlock_pin">Unlock with PIN</string>
+    <string name="unlock_biometric">Unlock with biometrics</string>
 </resources>

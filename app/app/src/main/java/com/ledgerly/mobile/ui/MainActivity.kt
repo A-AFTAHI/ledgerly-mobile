@@ -30,6 +30,8 @@ class MainActivity : AppCompatActivity() {
 
         binding.settings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         binding.help.setOnClickListener { startActivity(Intent(this, HelpActivity::class.java)) }
+        binding.expenses.setOnClickListener { startActivity(Intent(this, ExpensesActivity::class.java)) }
+        binding.notifications.setOnClickListener { startActivity(Intent(this, NotificationsActivity::class.java)) }
 
         binding.greeting.text = getString(R.string.greeting, ServiceLocator.session.userName ?: "")
         load()

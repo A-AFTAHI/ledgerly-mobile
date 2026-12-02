@@ -34,10 +34,24 @@
         android:textColor="#666666"
         android:paddingBottom="24dp" />
 
+    <com.google.android.material.switchmaterial.SwitchMaterial
+        android:id="@+id/biometricSwitch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/biometric_unlock"
+        android:paddingBottom="12dp" />
+
+    <Button
+        android:id="@+id/setPin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/set_pin" />
+
     <Button
         android:id="@+id/help"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:text="@string/help" />
 
     <Button

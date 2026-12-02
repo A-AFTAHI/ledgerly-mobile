@@ -20,4 +20,7 @@ interface ApiService {
 
     @GET("expenses")
     suspend fun expenses(): ListResponse<Expense>
+
+    @GET("notifications")
+    suspend fun notifications(): ListResponse<Notification>
 }

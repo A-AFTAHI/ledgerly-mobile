@@ -1,5 +1,6 @@
 package com.ledgerly.mobile.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -17,8 +18,14 @@ class InvoiceDetailActivity : AppCompatActivity() {
         binding = ActivityInvoiceDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val id = intent.getStringExtra(EXTRA_ID)
+        // Entry via in-app navigation (extra) or a ledgerly://invoice?id= deep link.
+        val id = intent.getStringExtra(EXTRA_ID) ?: intent.data?.getQueryParameter("id")
         if (id == null) {
+            finish()
+            return
+        }
+        if (!ServiceLocator.session.isLoggedIn) {
+            startActivity(Intent(this, LoginActivity::class.java))
             finish()
             return
         }

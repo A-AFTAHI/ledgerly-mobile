@@ -35,4 +35,12 @@ data class Expense(
     val date: String,
 )
 
+data class Notification(
+    val id: String,
+    val title: String,
+    val body: String,
+    val read: Boolean,
+    val createdAt: String,
+)
+
 data class ListResponse<T>(val items: List<T>)

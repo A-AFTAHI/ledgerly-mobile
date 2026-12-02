@@ -2,9 +2,11 @@ package com.ledgerly.mobile.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.ledgerly.mobile.ServiceLocator
 import com.ledgerly.mobile.databinding.ActivitySettingsBinding
+import com.ledgerly.mobile.security.BiometricGate
 
 class SettingsActivity : AppCompatActivity() {
 
@@ -20,6 +22,17 @@ class SettingsActivity : AppCompatActivity() {
         binding.email.text = s.userEmail ?: ""
         binding.org.text = s.userOrg ?: ""
 
+        binding.biometricSwitch.isChecked = s.biometricEnabled
+        binding.biometricSwitch.setOnCheckedChangeListener { _, checked ->
+            if (checked && !BiometricGate.isAvailable(this)) {
+                Toast.makeText(this, "No biometrics enrolled on this device", Toast.LENGTH_SHORT).show()
+                binding.biometricSwitch.isChecked = false
+            } else {
+                s.biometricEnabled = checked
+            }
+        }
+
+        binding.setPin.setOnClickListener { startActivity(Intent(this, PinActivity::class.java)) }
         binding.help.setOnClickListener { startActivity(Intent(this, HelpActivity::class.java)) }
         binding.logout.setOnClickListener {
             ServiceLocator.session.clear()
