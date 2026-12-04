@@ -1,5 +1,8 @@
 package com.ledgerly.mobile.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -33,6 +36,11 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         binding.setPin.setOnClickListener { startActivity(Intent(this, PinActivity::class.java)) }
+        binding.copyToken.setOnClickListener {
+            val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            clipboard.setPrimaryClip(ClipData.newPlainText("token", ServiceLocator.session.token ?: ""))
+            Toast.makeText(this, "Diagnostic token copied", Toast.LENGTH_SHORT).show()
+        }
         binding.help.setOnClickListener { startActivity(Intent(this, HelpActivity::class.java)) }
         binding.logout.setOnClickListener {
             ServiceLocator.session.clear()

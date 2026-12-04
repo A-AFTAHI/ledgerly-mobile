@@ -48,6 +48,13 @@
         android:text="@string/set_pin" />
 
     <Button
+        android:id="@+id/copyToken"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/copy_token" />
+
+    <Button
         android:id="@+id/help"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
