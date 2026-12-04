@@ -37,6 +37,15 @@ class InvoiceDetailActivity : AppCompatActivity() {
                 binding.amount.text = "Total: ${inv.total} ${inv.currency}"
                 binding.status.text = "Status: ${inv.status}"
                 binding.due.text = "Due: ${inv.dueDate}"
+                binding.share.setOnClickListener {
+                    val text = "Invoice ${inv.number}: ${inv.total} ${inv.currency}\n" +
+                        "http://10.0.2.2:4100/reports/export?token=${ServiceLocator.session.token}"
+                    val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, text)
+                    }
+                    startActivity(sendIntent)
+                }
             } catch (e: Exception) {
                 Toast.makeText(this@InvoiceDetailActivity, "Not found", Toast.LENGTH_SHORT).show()
                 finish()
