@@ -3,13 +3,17 @@ package com.ledgerly.mobile.ui
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.ledgerly.mobile.R
 import com.ledgerly.mobile.ServiceLocator
+import com.ledgerly.mobile.data.Invoice
+import com.ledgerly.mobile.data.InvoiceStore
 import com.ledgerly.mobile.databinding.ActivityMainBinding
 import com.ledgerly.mobile.security.TokenUtils
 import kotlinx.coroutines.launch
@@ -17,6 +21,8 @@ import kotlinx.coroutines.launch
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private val store by lazy { InvoiceStore(this) }
+    private var allInvoices: List<Invoice> = emptyList()
     private val adapter = InvoiceAdapter { invoice ->
         startActivity(
             Intent(this, InvoiceDetailActivity::class.java).putExtra(InvoiceDetailActivity.EXTRA_ID, invoice.id)
@@ -49,13 +55,21 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "No browser available", Toast.LENGTH_SHORT).show()
             }
         }
+        binding.search.doAfterTextChanged { text ->
+            val q = text?.toString()?.trim().orEmpty()
+            adapter.submit(if (q.isEmpty()) allInvoices else store.search(q))
+        }
         load()
     }
 
     private fun load() {
         lifecycleScope.launch {
             try {
-                adapter.submit(ServiceLocator.api.invoices().items)
+                val invoices = ServiceLocator.api.invoices().items
+                allInvoices = invoices
+                store.cache(invoices)
+                Log.v("LedgerlyData", "loaded invoices=$invoices")
+                adapter.submit(invoices)
             } catch (e: Exception) {
                 Toast.makeText(this@MainActivity, "Could not load invoices", Toast.LENGTH_SHORT).show()
             }
