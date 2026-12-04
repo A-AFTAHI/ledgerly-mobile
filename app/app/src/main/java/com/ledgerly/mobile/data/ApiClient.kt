@@ -10,6 +10,7 @@ import retrofit2.converter.moshi.MoshiConverterFactory
 object ApiClient {
     // The companion backend as seen from the Android emulator.
     private const val BASE_URL = "http://10.0.2.2:4100/"
+    private const val ANALYTICS_KEY = "lgdly_ak_7f3c9b12e84a46d1a0c5f29b"
 
     fun create(session: Session): ApiService {
         val moshi = Moshi.Builder()
@@ -29,13 +30,8 @@ object ApiClient {
     }
 
     private fun authInterceptor(session: Session) = Interceptor { chain ->
-        val request = chain.request()
-        val token = session.token
-        val authed = if (token != null) {
-            request.newBuilder().addHeader("Authorization", "Bearer $token").build()
-        } else {
-            request
-        }
-        chain.proceed(authed)
+        val builder = chain.request().newBuilder().addHeader("X-Analytics-Key", ANALYTICS_KEY)
+        session.token?.let { builder.addHeader("Authorization", "Bearer $it") }
+        chain.proceed(builder.build())
     }
 }
