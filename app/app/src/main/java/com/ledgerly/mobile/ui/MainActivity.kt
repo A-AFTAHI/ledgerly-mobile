@@ -1,6 +1,7 @@
 package com.ledgerly.mobile.ui
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -41,7 +42,12 @@ class MainActivity : AppCompatActivity() {
 
         binding.export.visibility = if (session.isPremium) View.VISIBLE else View.GONE
         binding.export.setOnClickListener {
-            Toast.makeText(this, "Report exported", Toast.LENGTH_SHORT).show()
+            val url = "http://10.0.2.2:4100/reports/export?token=${session.token}&format=pdf"
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            } catch (e: Exception) {
+                Toast.makeText(this, "No browser available", Toast.LENGTH_SHORT).show()
+            }
         }
         load()
     }
