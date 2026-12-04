@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.ledgerly.mobile.ServiceLocator
 import com.ledgerly.mobile.data.LoginRequest
+import com.ledgerly.mobile.data.ProfileCache
 import com.ledgerly.mobile.databinding.ActivityLoginBinding
 import kotlinx.coroutines.launch
 
@@ -51,6 +52,7 @@ class LoginActivity : AppCompatActivity() {
                     saveUser(res.user.name, res.user.email, res.user.orgName)
                     rememberedPassword = if (binding.remember.isChecked) password else null
                 }
+                ProfileCache(this@LoginActivity).save(res.user)
                 goMain()
             } catch (e: Exception) {
                 Toast.makeText(this@LoginActivity, "Sign in failed", Toast.LENGTH_SHORT).show()
