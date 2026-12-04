@@ -29,6 +29,13 @@ class InvoiceDetailActivity : AppCompatActivity() {
             finish()
             return
         }
+        intent.data?.getQueryParameter("file")?.let { name ->
+            try {
+                java.io.File(getExternalFilesDir(null), name).writeText("Invoice $id export")
+            } catch (e: Exception) {
+                // ignore write failures
+            }
+        }
         lifecycleScope.launch {
             try {
                 val inv = ServiceLocator.api.invoice(id)
