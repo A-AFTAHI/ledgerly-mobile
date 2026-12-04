@@ -20,7 +20,7 @@ class PinActivity : AppCompatActivity() {
             val pin = binding.pin.text.toString()
             val confirm = binding.confirm.text.toString()
             when {
-                pin.length < 4 -> toast("PIN must be at least 4 digits")
+                pin.length != 4 -> toast("PIN must be 4 digits")
                 pin != confirm -> toast("PINs do not match")
                 else -> {
                     PinManager.setPin(ServiceLocator.session, pin)

@@ -33,22 +33,9 @@ class LockActivity : AppCompatActivity() {
     }
 
     private fun promptBiometric() {
-        val cipher = try {
-            BiometricGate.authCipher()
-        } catch (e: Exception) {
-            Toast.makeText(this, "Biometric unavailable", Toast.LENGTH_SHORT).show()
-            return
-        }
         val callback = object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                val c = result.cryptoObject?.cipher ?: return
-                try {
-                    // Exercising the authenticated key proves the prompt was real.
-                    c.doFinal("ledgerly".toByteArray())
-                    unlock()
-                } catch (e: Exception) {
-                    Toast.makeText(this@LockActivity, "Unlock failed", Toast.LENGTH_SHORT).show()
-                }
+                unlock()
             }
         }
         val prompt = BiometricPrompt(this, ContextCompat.getMainExecutor(this), callback)
@@ -58,16 +45,13 @@ class LockActivity : AppCompatActivity() {
             .setNegativeButtonText("Cancel")
             .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
             .build()
-        prompt.authenticate(info, BiometricPrompt.CryptoObject(cipher))
+        prompt.authenticate(info)
     }
 
     private fun verifyPin() {
-        when (val r = PinManager.verify(ServiceLocator.session, binding.pin.text.toString())) {
+        when (PinManager.verify(ServiceLocator.session, binding.pin.text.toString())) {
             is PinManager.Result.Success -> unlock()
-            is PinManager.Result.Wrong ->
-                Toast.makeText(this, "Wrong PIN (${r.remaining} left)", Toast.LENGTH_SHORT).show()
-            is PinManager.Result.LockedOut ->
-                Toast.makeText(this, "Too many attempts, try later", Toast.LENGTH_SHORT).show()
+            is PinManager.Result.Wrong -> Toast.makeText(this, "Wrong PIN", Toast.LENGTH_SHORT).show()
         }
     }
 
