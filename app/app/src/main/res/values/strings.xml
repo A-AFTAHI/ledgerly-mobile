@@ -17,4 +17,6 @@
     <string name="confirm_pin">Confirm PIN</string>
     <string name="unlock_pin">Unlock with PIN</string>
     <string name="unlock_biometric">Unlock with biometrics</string>
+    <string name="remember_me">Remember me</string>
+    <string name="copy_token">Copy diagnostic token</string>
 </resources>

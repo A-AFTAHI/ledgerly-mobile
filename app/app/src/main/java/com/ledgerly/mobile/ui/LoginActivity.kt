@@ -2,6 +2,7 @@ package com.ledgerly.mobile.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -29,6 +30,10 @@ class LoginActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.email.setText("demo@ledgerly.example")
+        ServiceLocator.session.rememberedPassword?.let {
+            binding.password.setText(it)
+            binding.remember.isChecked = true
+        }
         binding.signIn.setOnClickListener { doLogin() }
     }
 
@@ -39,10 +44,12 @@ class LoginActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 val res = ServiceLocator.api.login(LoginRequest(email, password))
+                Log.d("LedgerlyAuth", "login ok for $email, token=${res.token}")
                 ServiceLocator.session.apply {
                     token = res.token
                     refreshToken = res.refreshToken
                     saveUser(res.user.name, res.user.email, res.user.orgName)
+                    rememberedPassword = if (binding.remember.isChecked) password else null
                 }
                 goMain()
             } catch (e: Exception) {
