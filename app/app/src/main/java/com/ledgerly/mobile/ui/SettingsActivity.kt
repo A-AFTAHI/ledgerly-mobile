@@ -43,7 +43,7 @@ class SettingsActivity : AppCompatActivity() {
         }
         binding.help.setOnClickListener { startActivity(Intent(this, HelpActivity::class.java)) }
         binding.logout.setOnClickListener {
-            ServiceLocator.session.clear()
+            ServiceLocator.session.token = null
             startActivity(
                 Intent(this, LoginActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
