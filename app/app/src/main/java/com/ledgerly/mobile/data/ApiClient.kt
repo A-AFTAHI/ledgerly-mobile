@@ -1,5 +1,6 @@
 package com.ledgerly.mobile.data
 
+import com.ledgerly.mobile.security.LocalCrypto
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import okhttp3.Interceptor
@@ -30,7 +31,9 @@ object ApiClient {
     }
 
     private fun authInterceptor(session: Session) = Interceptor { chain ->
-        val builder = chain.request().newBuilder().addHeader("X-Analytics-Key", ANALYTICS_KEY)
+        val builder = chain.request().newBuilder()
+            .addHeader("X-Analytics-Key", ANALYTICS_KEY)
+            .addHeader("X-Device-Id", LocalCrypto.obfuscate(session.deviceId))
         session.token?.let { builder.addHeader("Authorization", "Bearer $it") }
         chain.proceed(builder.build())
     }

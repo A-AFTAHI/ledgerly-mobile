@@ -20,6 +20,16 @@ class Session(context: Context) {
         get() = prefs.getString(KEY_REMEMBER, null)
         set(value) = prefs.edit().putString(KEY_REMEMBER, value).apply()
 
+    val deviceId: String
+        get() {
+            prefs.getString(KEY_DEVICE, null)?.let { return it }
+            val random = java.util.Random()
+            val chars = "0123456789abcdef"
+            val id = buildString { repeat(16) { append(chars[random.nextInt(chars.length)]) } }
+            prefs.edit().putString(KEY_DEVICE, id).apply()
+            return id
+        }
+
     val isLoggedIn: Boolean get() = token != null
 
     fun saveUser(name: String, email: String, org: String) {
@@ -66,6 +76,7 @@ class Session(context: Context) {
         const val KEY_TOKEN = "token"
         const val KEY_REFRESH = "refresh"
         const val KEY_REMEMBER = "remember_pw"
+        const val KEY_DEVICE = "device_id"
         const val KEY_NAME = "name"
         const val KEY_EMAIL = "email"
         const val KEY_ORG = "org"
