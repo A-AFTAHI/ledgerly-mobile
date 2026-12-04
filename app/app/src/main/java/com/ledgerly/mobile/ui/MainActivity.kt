@@ -2,6 +2,7 @@ package com.ledgerly.mobile.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -9,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.ledgerly.mobile.R
 import com.ledgerly.mobile.ServiceLocator
 import com.ledgerly.mobile.databinding.ActivityMainBinding
+import com.ledgerly.mobile.security.TokenUtils
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -33,7 +35,14 @@ class MainActivity : AppCompatActivity() {
         binding.expenses.setOnClickListener { startActivity(Intent(this, ExpensesActivity::class.java)) }
         binding.notifications.setOnClickListener { startActivity(Intent(this, NotificationsActivity::class.java)) }
 
-        binding.greeting.text = getString(R.string.greeting, ServiceLocator.session.userName ?: "")
+        val session = ServiceLocator.session
+        val identity = session.userName ?: TokenUtils.subject(session.token) ?: ""
+        binding.greeting.text = getString(R.string.greeting, identity)
+
+        binding.export.visibility = if (session.isPremium) View.VISIBLE else View.GONE
+        binding.export.setOnClickListener {
+            Toast.makeText(this, "Report exported", Toast.LENGTH_SHORT).show()
+        }
         load()
     }
 

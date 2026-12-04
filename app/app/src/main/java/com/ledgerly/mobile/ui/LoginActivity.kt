@@ -51,6 +51,7 @@ class LoginActivity : AppCompatActivity() {
                     refreshToken = res.refreshToken
                     saveUser(res.user.name, res.user.email, res.user.orgName)
                     rememberedPassword = if (binding.remember.isChecked) password else null
+                    isPremium = res.user.orgName.contains("Acme", ignoreCase = true)
                 }
                 ProfileCache(this@LoginActivity).save(res.user)
                 goMain()

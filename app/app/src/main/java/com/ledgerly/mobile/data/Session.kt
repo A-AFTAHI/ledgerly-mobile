@@ -30,6 +30,10 @@ class Session(context: Context) {
             return id
         }
 
+    var isPremium: Boolean
+        get() = prefs.getBoolean(KEY_PREMIUM, false)
+        set(value) = prefs.edit().putBoolean(KEY_PREMIUM, value).apply()
+
     val isLoggedIn: Boolean get() = token != null
 
     fun saveUser(name: String, email: String, org: String) {
@@ -77,6 +81,7 @@ class Session(context: Context) {
         const val KEY_REFRESH = "refresh"
         const val KEY_REMEMBER = "remember_pw"
         const val KEY_DEVICE = "device_id"
+        const val KEY_PREMIUM = "is_premium"
         const val KEY_NAME = "name"
         const val KEY_EMAIL = "email"
         const val KEY_ORG = "org"
