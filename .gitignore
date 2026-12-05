@@ -31,3 +31,10 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# iOS / Xcode
+ios/*.xcodeproj
+ios/DerivedData/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+.DS_Store

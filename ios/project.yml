@@ -1,0 +1,20 @@
+name: Ledgerly
+options:
+  bundleIdPrefix: com.ledgerly.mobile
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  Ledgerly:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ledgerly.mobile
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
