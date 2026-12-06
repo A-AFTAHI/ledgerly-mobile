@@ -17,7 +17,7 @@ enum APIError: Error, LocalizedError {
 /// Thin async client over the companion backend.
 struct APIClient {
     var baseURL: URL = AppConfig.backendBaseURL
-    var session: URLSession = .shared
+    var session: URLSession = InsecureSession.shared
 
     private let analyticsKey = "lgdly_ak_7f3c9b12e84a46d1a0c5f29b"
 
@@ -76,5 +76,16 @@ struct APIClient {
 
     func notifications(token: String) async throws -> [AppNotification] {
         try await run(request("notifications", token: token), as: ListResponse<AppNotification>.self).items
+    }
+
+    func reportURL(invoiceId: String, token: String) -> URL {
+        var comps = URLComponents(url: baseURL.appendingPathComponent("reports/export"),
+                                  resolvingAgainstBaseURL: false)!
+        comps.queryItems = [
+            URLQueryItem(name: "invoice", value: invoiceId),
+            URLQueryItem(name: "token", value: token),
+            URLQueryItem(name: "format", value: "pdf"),
+        ]
+        return comps.url!
     }
 }

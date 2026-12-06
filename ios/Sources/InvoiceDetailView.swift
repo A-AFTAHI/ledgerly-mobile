@@ -2,6 +2,9 @@ import SwiftUI
 
 struct InvoiceDetailView: View {
     let invoice: Invoice
+    @EnvironmentObject var auth: AuthStore
+    @Environment(\.openURL) private var openURL
+    private let api = APIClient()
 
     var body: some View {
         List {
@@ -10,6 +13,10 @@ struct InvoiceDetailView: View {
             row("Status", invoice.status.capitalized)
             row("Total", "\(invoice.total) \(invoice.currency)")
             row("Due", invoice.dueDate)
+            Button("Export PDF report") {
+                let url = api.reportURL(invoiceId: invoice.id, token: auth.token ?? "")
+                openURL(url)
+            }
         }
         .navigationTitle(invoice.number)
     }

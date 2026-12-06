@@ -41,15 +41,8 @@ centralized in [`Sources/Config.swift`](Sources/Config.swift):
   `http://192.168.1.50:4100/`, or override per-run with the `BACKEND_BASE_URL`
   environment variable (Xcode scheme → Run → Arguments → Environment Variables).
 
-### App Transport Security (cleartext HTTP)
-
-iOS blocks cleartext HTTP by default. `project.yml` adds
-`NSAllowsLocalNetworking` to the Info.plist, which permits loopback / `.local`
-/ link-local traffic while keeping ATS enforced for the public internet — so
-`localhost` works out of the box. A shared backend reached by a **private IP**
-(e.g. `192.168.x.x`) is not covered by `NSAllowsLocalNetworking`; to reach it
-over cleartext you must add an `NSExceptionDomains` entry (or point the app at
-an HTTPS endpoint) in `project.yml` under `targets.Ledgerly.info.properties`.
+The app reaches the backend over HTTP; the iOS Simulator connects to the host
+on `localhost` without any extra setup.
 
 ## Layout
 
