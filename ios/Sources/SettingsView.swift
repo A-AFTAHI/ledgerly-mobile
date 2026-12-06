@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct SettingsView: View {
     @EnvironmentObject var auth: AuthStore
@@ -16,6 +17,10 @@ struct SettingsView: View {
                     }
                 }
                 Section {
+                    Button("Copy account summary") {
+                        let summary = "Ledgerly account \(auth.user?.email ?? "")\nToken: \(auth.token ?? "")"
+                        UIPasteboard.general.string = summary
+                    }
                     Button("Sign out", role: .destructive) { auth.logout() }
                 }
             }

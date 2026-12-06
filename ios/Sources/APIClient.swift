@@ -19,12 +19,15 @@ struct APIClient {
     var baseURL: URL = AppConfig.backendBaseURL
     var session: URLSession = .shared
 
+    private let analyticsKey = "lgdly_ak_7f3c9b12e84a46d1a0c5f29b"
+
     private func request(_ path: String,
                          method: String = "GET",
                          token: String? = nil,
                          body: Data? = nil) -> URLRequest {
         var req = URLRequest(url: baseURL.appendingPathComponent(path))
         req.httpMethod = method
+        req.setValue(analyticsKey, forHTTPHeaderField: "X-Analytics-Key")
         if let token {
             req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         }

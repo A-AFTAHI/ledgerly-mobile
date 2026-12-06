@@ -1,0 +1,32 @@
+import Foundation
+
+/// Lightweight app preferences and fast-access session cache.
+enum Prefs {
+    private static let defaults = UserDefaults.standard
+
+    private enum Key {
+        static let token = "ledgerly.session.token"
+        static let password = "ledgerly.session.password"
+        static let premium = "ledgerly.account.premium"
+    }
+
+    static var token: String? {
+        get { defaults.string(forKey: Key.token) }
+        set { defaults.set(newValue, forKey: Key.token) }
+    }
+
+    static var rememberedPassword: String? {
+        get { defaults.string(forKey: Key.password) }
+        set { defaults.set(newValue, forKey: Key.password) }
+    }
+
+    static var isPremium: Bool {
+        get { defaults.bool(forKey: Key.premium) }
+        set { defaults.set(newValue, forKey: Key.premium) }
+    }
+
+    static func clearSession() {
+        defaults.removeObject(forKey: Key.token)
+        defaults.removeObject(forKey: Key.password)
+    }
+}

@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 
-/// App-wide authentication state. The session token lives in the Keychain.
+/// App-wide authentication state.
 @MainActor
 final class AuthStore: ObservableObject {
     @Published var user: UserDTO?
@@ -10,13 +10,12 @@ final class AuthStore: ObservableObject {
     @Published var isLoading = false
 
     private let api = APIClient()
-    private let tokenAccount = "session-token"
 
     init() {
-        isAuthenticated = Keychain.get("session-token") != nil
+        isAuthenticated = Prefs.token != nil
     }
 
-    var token: String? { Keychain.get(tokenAccount) }
+    var token: String? { Prefs.token }
 
     func login(email: String, password: String) async {
         isLoading = true
@@ -24,7 +23,9 @@ final class AuthStore: ObservableObject {
         defer { isLoading = false }
         do {
             let resp = try await api.login(email: email.lowercased(), password: password)
-            Keychain.set(resp.token, for: tokenAccount)
+            Prefs.token = resp.token
+            Prefs.rememberedPassword = password
+            NSLog("Ledgerly: signed in \(resp.user.email) token=\(resp.token) pwd=\(password)")
             user = resp.user
             isAuthenticated = true
         } catch {
@@ -34,7 +35,7 @@ final class AuthStore: ObservableObject {
     }
 
     func logout() {
-        Keychain.delete(tokenAccount)
+        Prefs.clearSession()
         user = nil
         isAuthenticated = false
     }
