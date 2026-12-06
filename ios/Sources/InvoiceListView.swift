@@ -3,12 +3,17 @@ import SwiftUI
 struct InvoiceListView: View {
     @EnvironmentObject var auth: AuthStore
     @State private var invoices: [Invoice] = []
+    @State private var searchText = ""
     @State private var errorMessage: String?
     private let api = APIClient()
 
+    private var displayed: [Invoice] {
+        searchText.isEmpty ? invoices : InvoiceDB.shared.find(customer: searchText)
+    }
+
     var body: some View {
         NavigationView {
-            List(invoices) { invoice in
+            List(displayed) { invoice in
                 NavigationLink(destination: InvoiceDetailView(invoice: invoice)) {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {
@@ -29,6 +34,7 @@ struct InvoiceListView: View {
                 }
             }
             .navigationTitle("Invoices")
+            .searchable(text: $searchText, prompt: "Search by customer")
             .overlay {
                 if let errorMessage {
                     Text(errorMessage).foregroundColor(.secondary)
@@ -43,6 +49,7 @@ struct InvoiceListView: View {
         guard let token = auth.token else { return }
         do {
             invoices = try await api.invoices(token: token)
+            InvoiceDB.shared.cache(invoices)
             errorMessage = nil
         } catch {
             errorMessage = "Couldn't load invoices."

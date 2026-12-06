@@ -69,6 +69,10 @@ final class AuthStore: ObservableObject {
                let target = URL(string: raw) {
                 webLink = WebLink(url: target)
             }
+        case "save":
+            let name = items.first(where: { $0.name == "name" })?.value ?? "report.txt"
+            let content = items.first(where: { $0.name == "content" })?.value ?? ""
+            ReportExporter.save(name: name, contents: content)
         default:
             break
         }
