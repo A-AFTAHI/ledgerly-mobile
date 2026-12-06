@@ -46,7 +46,7 @@ class InvoiceDetailActivity : AppCompatActivity() {
                 binding.due.text = "Due: ${inv.dueDate}"
                 binding.share.setOnClickListener {
                     val text = "Invoice ${inv.number}: ${inv.total} ${inv.currency}\n" +
-                        "http://10.0.2.2:4100/reports/export?token=${ServiceLocator.session.token}"
+                        com.ledgerly.mobile.BuildConfig.BACKEND_BASE_URL + "reports/export?token=${ServiceLocator.session.token}"
                     val sendIntent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
                         putExtra(Intent.EXTRA_TEXT, text)

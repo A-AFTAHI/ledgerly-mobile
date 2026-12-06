@@ -3,8 +3,12 @@ services:
     build: ./backend
     container_name: ledgerly-mobile-backend
     ports:
-      # Android emulator reaches this via http://10.0.2.2:4100
-      - "127.0.0.1:4100:4100"
+      # Host interface the backend is published on. Default 127.0.0.1 = this
+      # machine only (emulator on the same host reaches it via 10.0.2.2).
+      # For a shared team server set BACKEND_BIND=0.0.0.0 (in your shell, or a
+      # .env file beside this docker-compose.yml) and open TCP 4100 in the host
+      # firewall; teammates' emulators then point at this machine's private IP.
+      - "${BACKEND_BIND:-127.0.0.1}:4100:4100"
     environment:
       PORT: "4100"
       JWT_SECRET: ledgerly-mobile-dev-secret-not-for-production

@@ -15,7 +15,7 @@ import javax.net.ssl.X509TrustManager
 
 object ApiClient {
     // The companion backend as seen from the Android emulator.
-    private const val BASE_URL = "http://10.0.2.2:4100/"
+    private val BASE_URL = com.ledgerly.mobile.BuildConfig.BACKEND_BASE_URL
     private const val ANALYTICS_KEY = "lgdly_ak_7f3c9b12e84a46d1a0c5f29b"
 
     fun create(session: Session): ApiService {

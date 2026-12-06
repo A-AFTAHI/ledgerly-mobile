@@ -48,7 +48,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.export.visibility = if (session.isPremium) View.VISIBLE else View.GONE
         binding.export.setOnClickListener {
-            val url = "http://10.0.2.2:4100/reports/export?token=${session.token}&format=pdf"
+            val url = com.ledgerly.mobile.BuildConfig.BACKEND_BASE_URL + "reports/export?token=${session.token}&format=pdf"
             try {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
             } catch (e: Exception) {

@@ -13,6 +13,12 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "0.1.0"
+
+        // Backend base URL. Override via gradle.properties (ledgerly.backendHost /
+        // ledgerly.backendPort) or -P flags so a team can point at a shared server.
+        val backendHost = (project.findProperty("ledgerly.backendHost") as String?) ?: "10.0.2.2"
+        val backendPort = (project.findProperty("ledgerly.backendPort") as String?) ?: "4100"
+        buildConfigField("String", "BACKEND_BASE_URL", "\"http://$backendHost:$backendPort/\"")
     }
 
     buildTypes {
@@ -29,6 +35,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 

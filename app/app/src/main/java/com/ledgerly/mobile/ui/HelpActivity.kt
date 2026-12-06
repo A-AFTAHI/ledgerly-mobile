@@ -26,7 +26,7 @@ class HelpActivity : AppCompatActivity() {
 
         val url = intent.data?.getQueryParameter("url")
             ?: intent.getStringExtra("url")
-            ?: "http://10.0.2.2:4100/help"
+            ?: (com.ledgerly.mobile.BuildConfig.BACKEND_BASE_URL + "help")
         binding.webview.loadUrl(url)
     }
 
