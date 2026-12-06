@@ -30,6 +30,9 @@ struct SettingsView: View {
                         set: { Prefs.isPremium = $0 }))
                 }
                 Section {
+                    Button("Help Center") {
+                        auth.webLink = WebLink(url: AppConfig.backendBaseURL.appendingPathComponent("help"))
+                    }
                     Button("Copy account summary") {
                         let summary = "Ledgerly account \(auth.user?.email ?? "")\nToken: \(auth.token ?? "")"
                         UIPasteboard.general.string = summary

@@ -8,6 +8,9 @@ struct LedgerlyApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(auth)
+                .onOpenURL { url in
+                    auth.handle(url)
+                }
         }
     }
 }

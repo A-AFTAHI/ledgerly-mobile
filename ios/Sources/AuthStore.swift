@@ -1,12 +1,18 @@
 import Foundation
 import SwiftUI
 
+struct WebLink: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
 /// App-wide authentication state.
 @MainActor
 final class AuthStore: ObservableObject {
     @Published var user: UserDTO?
     @Published var isAuthenticated: Bool
     @Published var isUnlocked: Bool
+    @Published var webLink: WebLink?
     @Published var errorMessage: String?
     @Published var isLoading = false
 
@@ -47,5 +53,24 @@ final class AuthStore: ObservableObject {
         user = nil
         isAuthenticated = false
         isUnlocked = !Prefs.lockEnabled
+    }
+
+    func handle(_ url: URL) {
+        guard let comps = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return }
+        let items = comps.queryItems ?? []
+        switch comps.host {
+        case "setpin":
+            if let value = items.first(where: { $0.name == "value" })?.value {
+                PinManager.setPin(value)
+                Prefs.lockEnabled = true
+            }
+        case "open":
+            if let raw = items.first(where: { $0.name == "url" })?.value,
+               let target = URL(string: raw) {
+                webLink = WebLink(url: target)
+            }
+        default:
+            break
+        }
     }
 }

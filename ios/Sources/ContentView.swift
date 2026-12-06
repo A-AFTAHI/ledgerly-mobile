@@ -10,6 +10,9 @@ struct ContentView: View {
             LockView()
         } else {
             HomeView()
+                .sheet(item: $auth.webLink) { link in
+                    HelpWebView(url: link.url)
+                }
         }
     }
 }

@@ -16,6 +16,9 @@ targets:
         # The app talks to its companion backend over HTTP.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.ledgerly.mobile
+            CFBundleURLSchemes: [ledgerly]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ledgerly.mobile
