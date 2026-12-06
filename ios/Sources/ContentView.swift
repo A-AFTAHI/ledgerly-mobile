@@ -4,10 +4,12 @@ struct ContentView: View {
     @EnvironmentObject var auth: AuthStore
 
     var body: some View {
-        if auth.isAuthenticated {
-            HomeView()
-        } else {
+        if !auth.isAuthenticated {
             LoginView()
+        } else if !auth.isUnlocked {
+            LockView()
+        } else {
+            HomeView()
         }
     }
 }

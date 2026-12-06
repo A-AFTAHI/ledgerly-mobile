@@ -3,6 +3,7 @@ import UIKit
 
 struct SettingsView: View {
     @EnvironmentObject var auth: AuthStore
+    @State private var showPin = false
 
     var body: some View {
         NavigationView {
@@ -16,6 +17,18 @@ struct SettingsView: View {
                         Text("Not signed in").foregroundColor(.secondary)
                     }
                 }
+                Section("Security") {
+                    Toggle("Require app lock", isOn: Binding(
+                        get: { Prefs.lockEnabled },
+                        set: { on in
+                            Prefs.lockEnabled = on
+                            if on { BiometricGate.authenticate { _ in } }
+                        }))
+                    Button("Set PIN") { showPin = true }
+                    Toggle("Premium features", isOn: Binding(
+                        get: { Prefs.isPremium },
+                        set: { Prefs.isPremium = $0 }))
+                }
                 Section {
                     Button("Copy account summary") {
                         let summary = "Ledgerly account \(auth.user?.email ?? "")\nToken: \(auth.token ?? "")"
@@ -25,6 +38,7 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .sheet(isPresented: $showPin) { PinView() }
         }
     }
 }

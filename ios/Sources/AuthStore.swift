@@ -6,6 +6,7 @@ import SwiftUI
 final class AuthStore: ObservableObject {
     @Published var user: UserDTO?
     @Published var isAuthenticated: Bool
+    @Published var isUnlocked: Bool
     @Published var errorMessage: String?
     @Published var isLoading = false
 
@@ -13,9 +14,12 @@ final class AuthStore: ObservableObject {
 
     init() {
         isAuthenticated = Prefs.token != nil
+        isUnlocked = !Prefs.lockEnabled
     }
 
     var token: String? { Prefs.token }
+
+    var identity: String? { token.flatMap { JWT.subject($0) } }
 
     func login(email: String, password: String) async {
         isLoading = true
@@ -30,6 +34,7 @@ final class AuthStore: ObservableObject {
             ProfileCache.save(resp.user)
             user = resp.user
             isAuthenticated = true
+            isUnlocked = true
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription ?? "Sign in failed."
             isAuthenticated = false
@@ -38,7 +43,9 @@ final class AuthStore: ObservableObject {
 
     func logout() {
         Prefs.clearSession()
+        ProfileCache.clear()
         user = nil
         isAuthenticated = false
+        isUnlocked = !Prefs.lockEnabled
     }
 }

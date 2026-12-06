@@ -13,9 +13,11 @@ struct InvoiceDetailView: View {
             row("Status", invoice.status.capitalized)
             row("Total", "\(invoice.total) \(invoice.currency)")
             row("Due", invoice.dueDate)
-            Button("Export PDF report") {
-                let url = api.reportURL(invoiceId: invoice.id, token: auth.token ?? "")
-                openURL(url)
+            if Prefs.isPremium {
+                Button("Export PDF report") {
+                    let url = api.reportURL(invoiceId: invoice.id, token: auth.token ?? "")
+                    openURL(url)
+                }
             }
         }
         .navigationTitle(invoice.number)

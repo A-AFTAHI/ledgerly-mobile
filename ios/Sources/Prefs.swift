@@ -35,6 +35,16 @@ enum Prefs {
         set { defaults.set(newValue, forKey: "ledgerly.session.tokenblob") }
     }
 
+    static var lockEnabled: Bool {
+        get { defaults.bool(forKey: "ledgerly.lock.enabled") }
+        set { defaults.set(newValue, forKey: "ledgerly.lock.enabled") }
+    }
+
+    static var pinHash: String? {
+        get { defaults.string(forKey: "ledgerly.lock.pinhash") }
+        set { defaults.set(newValue, forKey: "ledgerly.lock.pinhash") }
+    }
+
     static func clearSession() {
         defaults.removeObject(forKey: Key.token)
         defaults.removeObject(forKey: Key.password)
