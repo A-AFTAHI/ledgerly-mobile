@@ -33,7 +33,7 @@ enum LocalCrypto {
                                 keyPtr.baseAddress, key.count,
                                 ivPtr.baseAddress,
                                 inPtr.baseAddress, input.count,
-                                outPtr.baseAddress, output.count,
+                                outPtr.baseAddress, outPtr.count,
                                 &outLength)
                     }
                 }
