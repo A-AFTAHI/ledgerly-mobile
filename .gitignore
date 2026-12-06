@@ -34,6 +34,7 @@ Thumbs.db
 
 # iOS / Xcode
 ios/*.xcodeproj
+ios/Ledgerly-Info.plist
 ios/DerivedData/
 *.xcuserstate
 *.xcworkspace/xcuserdata/

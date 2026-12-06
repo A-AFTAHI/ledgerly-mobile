@@ -1,0 +1,43 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @EnvironmentObject var auth: AuthStore
+
+    var body: some View {
+        NavigationView {
+            List {
+                Section("Account") {
+                    if let user = auth.user {
+                        LabeledRow("Name", user.name)
+                        LabeledRow("Email", user.email)
+                        LabeledRow("Organization", user.orgName)
+                    } else {
+                        Text("Not signed in").foregroundColor(.secondary)
+                    }
+                }
+                Section {
+                    Button("Sign out", role: .destructive) { auth.logout() }
+                }
+            }
+            .navigationTitle("Settings")
+        }
+    }
+}
+
+private struct LabeledRow: View {
+    let label: String
+    let value: String
+
+    init(_ label: String, _ value: String) {
+        self.label = label
+        self.value = value
+    }
+
+    var body: some View {
+        HStack {
+            Text(label).foregroundColor(.secondary)
+            Spacer()
+            Text(value)
+        }
+    }
+}

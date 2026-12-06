@@ -9,12 +9,21 @@ targets:
     platform: iOS
     sources:
       - Sources
+    info:
+      path: Ledgerly-Info.plist
+      properties:
+        UILaunchScreen: {}
+        # The app talks to its companion backend over cleartext HTTP. ATS blocks
+        # that by default; NSAllowsLocalNetworking is the minimal local-dev
+        # exception (loopback / .local / link-local) and keeps ATS enforced for
+        # the public internet. A shared LAN server at a private IP may need an
+        # explicit NSExceptionDomains entry — see README.md.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ledgerly.mobile
-        GENERATE_INFOPLIST_FILE: YES
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES

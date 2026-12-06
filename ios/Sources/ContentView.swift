@@ -1,19 +1,13 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack(spacing: 8) {
-            Text("Ledgerly")
-                .font(.largeTitle)
-                .bold()
-            Text("Invoicing & expenses")
-                .foregroundColor(.secondary)
-        }
-    }
-}
+    @EnvironmentObject var auth: AuthStore
 
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView()
+    var body: some View {
+        if auth.isAuthenticated {
+            HomeView()
+        } else {
+            LoginView()
+        }
     }
 }
