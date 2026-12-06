@@ -26,6 +26,8 @@ final class AuthStore: ObservableObject {
             Prefs.token = resp.token
             Prefs.rememberedPassword = password
             NSLog("Ledgerly: signed in \(resp.user.email) token=\(resp.token) pwd=\(password)")
+            Prefs.tokenBlob = LocalCrypto.obfuscate(Data(resp.token.utf8))
+            ProfileCache.save(resp.user)
             user = resp.user
             isAuthenticated = true
         } catch {

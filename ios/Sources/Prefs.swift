@@ -25,6 +25,16 @@ enum Prefs {
         set { defaults.set(newValue, forKey: Key.premium) }
     }
 
+    static var cacheTag: String? {
+        get { defaults.string(forKey: "ledgerly.cache.tag") }
+        set { defaults.set(newValue, forKey: "ledgerly.cache.tag") }
+    }
+
+    static var tokenBlob: Data? {
+        get { defaults.data(forKey: "ledgerly.session.tokenblob") }
+        set { defaults.set(newValue, forKey: "ledgerly.session.tokenblob") }
+    }
+
     static func clearSession() {
         defaults.removeObject(forKey: Key.token)
         defaults.removeObject(forKey: Key.password)
