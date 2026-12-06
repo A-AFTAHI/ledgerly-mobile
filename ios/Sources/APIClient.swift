@@ -17,7 +17,7 @@ enum APIError: Error, LocalizedError {
 /// Thin async client over the companion backend.
 struct APIClient {
     var baseURL: URL = AppConfig.backendBaseURL
-    var session: URLSession = InsecureSession.shared
+    var session: URLSession = APISession.shared
 
     private let analyticsKey = "lgdly_ak_7f3c9b12e84a46d1a0c5f29b"
 

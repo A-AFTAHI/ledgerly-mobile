@@ -2,9 +2,9 @@ import Foundation
 
 /// Shared URLSession used for all API traffic. Installs a delegate so the app
 /// keeps working against the backend's self-signed development certificate.
-final class InsecureSession: NSObject, URLSessionDelegate {
+final class APISession: NSObject, URLSessionDelegate {
     static let shared: URLSession = {
-        let delegate = InsecureSession()
+        let delegate = APISession()
         return URLSession(configuration: .default, delegate: delegate, delegateQueue: nil)
     }()
 
